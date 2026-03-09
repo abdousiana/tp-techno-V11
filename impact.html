@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Impact sur notre Monde | 1939–1945</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --noir: #070710;
+      --sepia: #c8a96e;
+      --brun: #4a3520;
+      --rouge: #8b1a1a;
+      --creme: #f0e6d3;
+      --gris: #0f0f1a;
+      --or: #d4a843;
+      --bleu: #1a2a4a;
+      --bleu-clair: #3a5a8a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--noir);
+      color: var(--creme);
+      font-family: 'Libre Baskerville', serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(7,7,16,0.97);
+      border-bottom: 1px solid rgba(200,169,110,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--or);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+    .nav-links a {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.78rem;
+      letter-spacing: 0.15rem;
+      color: var(--creme);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--or); }
+
+    /* HERO */
+    .page-hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-split {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-past {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Nagasakibomb.jpg/800px-Nagasakibomb.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: sepia(80%) brightness(0.3) contrast(1.4);
+    }
+
+    .hero-present {
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/UN_headquarters_from_NY_side.jpg/1280px-UN_headquarters_from_NY_side.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: sepia(20%) brightness(0.3) contrast(1.1) hue-rotate(180deg);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, var(--noir) 0%, transparent 20%, transparent 70%, var(--noir) 100%),
+                  radial-gradient(ellipse at center, rgba(0,0,0,0.5), rgba(0,0,0,0.8));
+    }
+
+    .hero-divider {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--or), transparent);
+      z-index: 2;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .chapter-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.5rem;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      display: block;
+    }
+
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 7vw, 6rem);
+      font-weight: 900;
+      color: var(--creme);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .page-hero h1 em {
+      display: block;
+      font-style: italic;
+      color: var(--or);
+    }
+
+    .hero-arrow {
+      margin-top: 2rem;
+      font-family: 'Special Elite', cursive;
+      font-size: 1.5rem;
+      color: var(--or);
+      animation: bounce 2s ease infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-labels {
+      position: absolute;
+      bottom: 6rem;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      z-index: 3;
+    }
+
+    .hero-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 0.3rem;
+      text-transform: uppercase;
+    }
+
+    .hero-label.past { color: rgba(200,169,110,0.5); }
+    .hero-label.present { color: rgba(100,150,200,0.5); }
+
+    /* IMPACT SECTIONS */
+    .impacts {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 8rem 4rem;
+    }
+
+    .section-intro {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 7rem;
+    }
+
+    .section-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.4rem;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: rgba(240,230,211,0.6);
+      line-height: 1.8;
+    }
+
+    /* IMPACT CARDS */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3px;
+      background: rgba(200,169,110,0.05);
+      margin-bottom: 4rem;
+    }
+
+    .impact-card {
+      background: var(--gris);
+      padding: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .impact-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--or);
+      transition: height 0.5s ease;
+    }
+
+    .impact-card:hover::before { height: 100%; }
+
+    .impact-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .impact-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .impact-year {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 0.2rem;
+      color: var(--or);
+      margin-bottom: 1.5rem;
+    }
+
+    .impact-desc {
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: rgba(240,230,211,0.65);
+    }
+
+    .impact-today {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(200,169,110,0.15);
+    }
+
+    .impact-today-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.65rem;
+      letter-spacing: 0.2rem;
+      color: var(--bleu-clair);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .impact-today-text {
+      font-size: 0.82rem;
+      color: rgba(100,150,200,0.8);
+      line-height: 1.7;
+    }
+
+    /* NUCLEAR SECTION */
+    .nuclear-section {
+      padding: 8rem 4rem;
+      text-align: center;
+      background: radial-gradient(ellipse at center, #1a0000 0%, var(--noir) 70%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nuclear-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      border: 1px solid;
+      transform: translate(-50%, -50%);
+    }
+
+    .nuclear-ring:nth-child(1) { width: 200px; height: 200px; border-color: rgba(139,26,26,0.3); animation: expand 4s ease-out infinite; }
+    .nuclear-ring:nth-child(2) { width: 400px; height: 400px; border-color: rgba(139,26,26,0.2); animation: expand 4s ease-out 1s infinite; }
+    .nuclear-ring:nth-child(3) { width: 600px; height: 600px; border-color: rgba(139,26,26,0.1); animation: expand 4s ease-out 2s infinite; }
+
+    @keyframes expand {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+    }
+
+    .nuclear-content { position: relative; z-index: 2; }
+
+    .nuclear-date {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.4rem;
+      color: var(--rouge);
+      margin-bottom: 1rem;
+    }
+
+    .nuclear-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--creme);
+      margin-bottom: 1.5rem;
+      line-height: 1;
+    }
+
+    .nuclear-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--sepia);
+      margin-bottom: 2rem;
+    }
+
+    .nuclear-text {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: rgba(240,230,211,0.7);
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .nuclear-img {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .nuclear-img img {
+      width: 100%;
+      filter: sepia(60%) brightness(0.6) contrast(1.2);
+    }
+
+    /* MEMOIRE SECTION */
+    .memoire {
+      padding: 8rem 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-bottom: 6rem;
+      align-items: start;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    h2 small {
+      display: block;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.72rem;
+      letter-spacing: 0.3rem;
+      color: var(--or);
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: rgba(240,230,211,0.7);
+      margin-bottom: 1.3rem;
+    }
+
+    .archive-img img {
+      width: 100%;
+      filter: sepia(30%) brightness(0.6);
+      display: block;
+    }
+
+    .archive-caption {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 0.1rem;
+      color: rgba(200,169,110,0.4);
+      margin-top: 0.8rem;
+      border-top: 1px solid rgba(200,169,110,0.1);
+      padding-top: 0.8rem;
+    }
+
+    /* FINAL CTA */
+    .final-cta {
+      padding: 10rem 4rem;
+      text-align: center;
+      background: var(--gris);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(212,168,67,0.05) 0%, transparent 70%);
+    }
+
+    .final-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-style: italic;
+      color: var(--creme);
+      max-width: 900px;
+      margin: 0 auto 2rem;
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-cite {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.85rem;
+      letter-spacing: 0.2rem;
+      color: var(--sepia);
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-line {
+      width: 100px;
+      height: 1px;
+      background: var(--or);
+      margin: 3rem auto;
+    }
+
+    .final-message {
+      font-size: 0.95rem;
+      color: rgba(240,230,211,0.5);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.8;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* PAGE NAV */
+    .page-nav {
+      padding: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(200,169,110,0.15);
+    }
+
+    .page-nav a {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.85rem;
+      letter-spacing: 0.2rem;
+      color: var(--sepia);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .page-nav a:hover { color: var(--or); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .impact-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .hero-split { grid-template-columns: 1fr; }
+      .hero-present { display: none; }
+      .impacts, .memoire, .nuclear-section, .final-cta { padding: 5rem 1.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">1939–1945</a>
+    <ul class="nav-links">
+      <li><a href="origines.html">Origines</a></li>
+      <li><a href="batailles.html">Batailles</a></li>
+      <li><a href="holocauste.html">Holocauste</a></li>
+      <li><a href="resistance.html">Résistance</a></li>
+      <li><a href="impact.html" class="active">Impact</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <div class="hero-split">
+      <div class="hero-past"></div>
+      <div class="hero-present"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-divider"></div>
+    <div class="page-hero-content">
+      <span class="chapter-label">Chapitre V — Le monde d'après</span>
+      <h1>L'Impact sur<br><em>notre Monde</em></h1>
+      <div class="hero-arrow">↓</div>
+    </div>
+    <div class="hero-labels">
+      <span class="hero-label past">1945 — Hier</span>
+      <span class="hero-label present">Aujourd'hui</span>
+    </div>
+  </section>
+
+  <!-- IMPACTS -->
+  <section class="impacts">
+    <div class="section-intro reveal">
+      <p class="section-label">Héritage</p>
+      <h2 class="section-title">Comment 1945 a façonné notre monde</h2>
+      <p class="section-subtitle">
+        La Seconde Guerre Mondiale n'est pas seulement une page d'histoire. Elle est la matrice 
+        du monde contemporain. Les institutions qui nous gouvernent, les droits que nous défendons, 
+        les frontières qui nous séparent — tout cela est né des cendres de 1945.
+      </p>
+    </div>
+
+    <div class="impact-grid">
+
+      <!-- ONU -->
+      <div class="impact-card reveal">
+        <span class="impact-icon">🌍</span>
+        <div class="impact-title">L'Organisation des Nations Unies</div>
+        <div class="impact-year">Fondée le 24 octobre 1945</div>
+        <p class="impact-desc">
+          Pour éviter une nouvelle guerre mondiale, 51 nations signent la Charte des Nations Unies 
+          à San Francisco en juin 1945. L'ONU remplace la défaillante Société des Nations. 
+          Elle crée des mécanismes de résolution pacifique des conflits, le Conseil de Sécurité, 
+          et des agences spécialisées (UNESCO, OMS, UNICEF).
+        </p>
+        <div class="impact-today">
+          <div class="impact-today-label">↗ Aujourd'hui</div>
+          <p class="impact-today-text">193 membres. Déployée dans 120 pays. Des milliers de soldats de la paix en mission. 
+          L'ONU reste, malgré ses imperfections, le seul forum universel de dialogue entre nations.</p>
+        </div>
+      </div>
+
+      <!-- DROITS DE L'HOMME -->
+      <div class="impact-card reveal">
+        <span class="impact-icon">⚖️</span>
+        <div class="impact-title">Les Droits de l'Homme</div>
+        <div class="impact-year">Déclaration Universelle — 10 décembre 1948</div>
+        <p class="impact-desc">
+          L'horreur de la Shoah convainc la communauté internationale qu'il faut des protections 
+          universelles contre la barbarie. Sous l'égide d'Eleanor Roosevelt, la Déclaration 
+          Universelle des Droits de l'Homme est adoptée en 1948 : 30 articles proclamant 
+          les droits inaliénables de tout être humain.
+        </p>
+        <div class="impact-today">
+          <div class="impact-today-label">↗ Aujourd'hui</div>
+          <p class="impact-today-text">Le droit international humanitaire, la Convention de Genève, la Cour Pénale Internationale — 
+          tous héritages directs de la volonté de «&nbsp;plus jamais ça&nbsp;» née en 1945.</p>
+        </div>
+      </div>
+
+      <!-- CONSTRUCTION EUROPEENNE -->
+      <div class="impact-card reveal">
+        <span class="impact-icon">🇪🇺</span>
+        <div class="impact-title">La Construction Européenne</div>
+        <div class="impact-year">CECA 1951 — CEE 1957 — UE 1993</div>
+        <p class="impact-desc">
+          La conviction que les guerres entre nations européennes doivent cesser à jamais est 
+          le moteur de la construction européenne. Jean Monnet, Robert Schuman, Konrad Adenauer, 
+          Alcide De Gasperi — ces pères fondateurs décident de lier les économies pour rendre 
+          la guerre impossible. La réconciliation franco-allemande en est le symbole central.
+        </p>
+        <div class="impact-today">
+          <div class="impact-today-label">↗ Aujourd'hui</div>
+          <p class="impact-today-text">27 pays, 450 millions de citoyens. 80 ans de paix entre des nations qui s'étaient 
+          déchirées pendant des siècles. L'UE reçoit le Prix Nobel de la Paix en 2012.</p>
+        </div>
+      </div>
+
+      <!-- DECOLONISATION -->
+      <div class="impact-card reveal">
+        <span class="impact-icon">🌐</span>
+        <div class="impact-title">La Décolonisation</div>
+        <div class="impact-year">1945–1975</div>
+        <p class="impact-desc">
+          La guerre ébranle les empires coloniaux. Les soldats africains, asiatiques, caribéens 
+          ont combattu pour la liberté — comment leur nier ensuite leur propre indépendance ? 
+          Les principes d'autodétermination des peuples inscrits dans la Charte de l'ONU donnent 
+          une légitimité aux mouvements d'indépendance. L'Asie et l'Afrique se libèrent progressivement.
+        </p>
+        <div class="impact-today">
+          <div class="impact-today-label">↗ Aujourd'hui</div>
+          <p class="impact-today-text">Le monde est passé de ~60 nations en 1945 à 193 membres de l'ONU. 
+          Les héritages complexes de la colonisation continuent de structurer les relations internationales.</p>
+        </div>
+      </div>
+
+      <!-- GUERRE FROIDE -->
+      <div class="impact-card reveal">
+        <span class="impact-icon">☢️</span>
+        <div class="impact-title">La Guerre Froide</div>
+        <div class="impact-year">1947–1991</div>
+        <p class="impact-desc">
+          La coalition de guerre entre États-Unis et URSS ne survit pas à la victoire. 
+          Dès 1947, deux blocs s'affrontent idéologiquement : capitalisme vs communisme, 
+          OTAN vs Pacte de Varsovie. La bombe atomique — héritée du Projet Manhattan né 
+          de la guerre — définit une nouvelle logique de dissuasion nucléaire.
+        </p>
+        <div class="impact-today">
+          <div class="impact-today-label">↗ Aujourd'hui</div>
+          <p class="impact-today-text">L'OTAN, l'UE, la géopolitique mondiale actuelle sont des héritages directs 
+          de la Guerre Froide elle-même née de 1945. Les arsenaux nucléaires existent toujours.</p>
+        </div>
+      </div>
+
+      <!-- MEMOIRE -->
+      <div class="impact-card reveal">
+        <span class="impact-icon">🕯️</span>
+        <div class="impact-title">Le Devoir de Mémoire</div>
+        <div class="impact-year">En perpétuelle actualité</div>
+        <p class="impact-desc">
+          La guerre a créé une nouvelle conscience : l'humanité peut s'auto-détruire. 
+          Les musées, mémoriaux, programmes éducatifs, commémorations annuelles — 
+          le 8 mai, le 6 juin, le 27 janvier — maintiennent vivante la mémoire 
+          pour que les générations futures sachent ce que peut produire la haine organisée.
+        </p>
+        <div class="impact-today">
+          <div class="impact-today-label">↗ Aujourd'hui</div>
+          <p class="impact-today-text">Le dernier témoins directs s'éteignent. La transmission mémorielle devient 
+          un enjeu majeur face à la montée de négationnismes et des populismes nationalistes.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- NUCLEAR SECTION -->
+  <section class="nuclear-section">
+    <div class="nuclear-ring"></div>
+    <div class="nuclear-ring"></div>
+    <div class="nuclear-ring"></div>
+
+    <div class="nuclear-content reveal">
+      <div class="nuclear-date">6 Août 1945 — 08h15</div>
+      <h2 class="nuclear-title">L'Ère Nucléaire</h2>
+      <p class="nuclear-subtitle">Hiroshima. L'humanité entre dans un monde nouveau.</p>
+      <p class="nuclear-text">
+        Le 6 août 1945, la bombe «&nbsp;Little Boy&nbsp;» est larguée sur Hiroshima. En quelques secondes, 
+        80 000 personnes meurent. Le 9 août, Nagasaki subit le même sort. Le Japon capitule le 15 août.
+        Mais au-delà de la fin de la guerre, c'est un seuil que l'humanité vient de franchir : 
+        désormais, elle détient la capacité de s'anéantir elle-même.
+        La dissuasion nucléaire, la course aux armements de la Guerre Froide, le Traité de 
+        Non-Prolifération (1968) — tout découle de ce moment. Aujourd'hui, 9 pays possèdent 
+        des armes nucléaires. L'ombre d'Hiroshima ne nous a jamais quittés.
+      </p>
+      <div class="nuclear-img">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Nagasakibomb.jpg/800px-Nagasakibomb.jpg" alt="Bombe atomique Nagasaki">
+        <div style="font-family:'Special Elite',cursive;font-size:0.7rem;color:rgba(200,169,110,0.4);margin-top:0.8rem;letter-spacing:0.1rem;">
+          ▲ Nuage en champignon au-dessus de Nagasaki, 9 août 1945 — US Army Air Forces
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMOIRE SECTION -->
+  <section class="memoire">
+    <div class="two-col reveal">
+      <div>
+        <h2><small>2025 et au-delà</small>La Mémoire Vivante</h2>
+        <p>En 2025, le monde commémore le 80ème anniversaire de la fin de la Seconde Guerre Mondiale. 
+        Les derniers témoins directs — survivants, anciens combattants, enfants de l'Occupation — 
+        s'éteignent. Avec eux disparaît la mémoire vivante, incarnée, physique d'un monde que 
+        nous ne pouvons imaginer qu'à travers les archives.</p>
+        <p>La question du devoir de mémoire prend une acuité nouvelle. Comment transmettre 
+        la réalité de ces événements quand il n'y aura plus personne pour les avoir vécus ? 
+        La numérisation des archives, les témoignages filmés, l'enseignement scolaire, 
+        les mémoriaux — tous ces outils sont plus essentiels que jamais.</p>
+        <p>Car l'histoire ne se répète pas à l'identique — mais elle se ressemble. 
+        La montée des nationalismes, les discours de haine, les populismes — tout cela 
+        rappelle que les garde-fous que nous avons construits après 1945 ne sont pas 
+        automatiques. Ils exigent une vigilance de chaque génération.</p>
+      </div>
+      <div>
+        <div class="archive-img">
+          <img src="stelenfeld-1-975x431.jpg">
+          <div class="archive-caption">▲ Mémorial aux Juifs assassinés d'Europe, Berlin — inauguré en 2005, architecte Peter Eisenman</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta">
+    <blockquote class="final-quote reveal">
+      «&nbsp;Le monde ne sera pas détruit par ceux qui font le mal, mais par ceux qui les regardent sans rien faire.&nbsp;»
+    </blockquote>
+    <cite class="final-cite reveal">— Albert Einstein</cite>
+    <div class="final-line reveal"></div>
+    <p class="final-message reveal">
+      Se souvenir n'est pas suffisant. La mémoire de la Seconde Guerre Mondiale nous impose 
+      une responsabilité active : défendre les valeurs de démocratie, de tolérance et de dignité 
+      humaine que tant d'hommes et de femmes ont payées de leur vie.
+    </p>
+  </div>
+
+  <div class="page-nav">
+    <a href="resistance.html">← La Résistance</a>
+    <a href="index.html">Retour à l'accueil →</a>
+  </div>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.05 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

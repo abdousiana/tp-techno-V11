@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1939–1945 | Mémoire de Guerre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --noir: #0a0804;
+      --sepia: #c8a96e;
+      --brun: #4a3520;
+      --rouge: #8b1a1a;
+      --creme: #f0e6d3;
+      --gris: #2a2520;
+      --or: #d4a843;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--noir);
+      color: var(--creme);
+      font-family: 'Libre Baskerville', serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* GRAIN OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/US_Navy_051227-N-0000X-002_A_painting_of_the_attack_on_Pearl_Harbor%2C_Hawaii_on_December_7%2C_1941.jpg/1280px-US_Navy_051227-N-0000X-002_A_painting_of_the_attack_on_Pearl_Harbor%2C_Hawaii_on_December_7%2C_1941.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: sepia(80%) brightness(0.3) contrast(1.2);
+      animation: slowZoom 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 30%, var(--noir) 100%),
+                  radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+    }
+
+    .hero-lines {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--rouge) 0, var(--rouge) 30px, transparent 30px, transparent 60px);
+      animation: scanline 3s linear infinite;
+    }
+
+    @keyframes scanline {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-date {
+      font-family: 'Special Elite', cursive;
+      font-size: 1rem;
+      letter-spacing: 0.5rem;
+      color: var(--rouge);
+      text-transform: uppercase;
+      animation: fadeInUp 1s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 12vw, 10rem);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--creme);
+      text-shadow: 0 0 80px rgba(200,169,110,0.3);
+      animation: fadeInUp 1s 0.3s ease both;
+    }
+
+    .hero-title span {
+      display: block;
+      color: var(--sepia);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-family: 'Special Elite', cursive;
+      font-size: 1.1rem;
+      letter-spacing: 0.3rem;
+      color: rgba(240,230,211,0.6);
+      margin-top: 1.5rem;
+      animation: fadeInUp 1s 0.6s ease both;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--sepia);
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.2rem;
+      animation: pulse 2s ease infinite;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--sepia), transparent);
+    }
+
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: linear-gradient(to bottom, rgba(10,8,4,0.9), transparent);
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--or);
+      text-decoration: none;
+      letter-spacing: 0.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.15rem;
+      color: var(--creme);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--rouge);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--or); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* CHAPTERS GRID */
+    .chapters {
+      padding: 6rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.4rem;
+      color: var(--rouge);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 4rem;
+      line-height: 1.1;
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .chapter-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .chapter-card:first-child {
+      grid-column: span 2;
+      aspect-ratio: auto;
+      min-height: 500px;
+    }
+
+    .chapter-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: sepia(60%) brightness(0.4) contrast(1.2);
+      transition: filter 0.6s, transform 0.8s;
+    }
+
+    .chapter-card:hover img {
+      filter: sepia(30%) brightness(0.6) contrast(1.1);
+      transform: scale(1.05);
+    }
+
+    .chapter-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,8,4,0.95) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem;
+    }
+
+    .chapter-num {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.3rem;
+      color: var(--rouge);
+      margin-bottom: 0.5rem;
+    }
+
+    .chapter-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--creme);
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+    }
+
+    .chapter-desc {
+      font-size: 0.85rem;
+      color: rgba(240,230,211,0.6);
+      line-height: 1.6;
+      max-width: 400px;
+    }
+
+    .chapter-arrow {
+      margin-top: 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.2rem;
+      color: var(--or);
+      text-transform: uppercase;
+      transition: gap 0.3s;
+    }
+
+    .chapter-card:hover .chapter-arrow { gap: 1.5rem; }
+
+    .chapter-arrow::after {
+      content: '→';
+      font-size: 1rem;
+    }
+
+    /* QUOTE SECTION */
+    .quote-section {
+      padding: 8rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-bg {
+      position: absolute;
+      inset: 0;
+      background: var(--brun);
+      opacity: 0.15;
+    }
+
+    .quote-line {
+      width: 80px;
+      height: 1px;
+      background: var(--rouge);
+      margin: 0 auto 3rem;
+    }
+
+    blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-style: italic;
+      color: var(--creme);
+      max-width: 900px;
+      margin: 0 auto 2rem;
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+
+    blockquote::before {
+      content: '"';
+      position: absolute;
+      top: -2rem;
+      left: -2rem;
+      font-size: 8rem;
+      color: var(--rouge);
+      opacity: 0.3;
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+
+    cite {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.9rem;
+      letter-spacing: 0.2rem;
+      color: var(--sepia);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* STATS */
+    .stats {
+      padding: 6rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid rgba(200,169,110,0.2);
+      border-bottom: 1px solid rgba(200,169,110,0.2);
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-right: 1px solid rgba(200,169,110,0.15);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 5vw, 5rem);
+      font-weight: 900;
+      color: var(--rouge);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.2rem;
+      color: var(--sepia);
+      text-transform: uppercase;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 4rem;
+      text-align: center;
+      border-top: 1px solid rgba(200,169,110,0.15);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--or);
+      margin-bottom: 1rem;
+    }
+
+    footer p {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.2rem;
+      color: rgba(240,230,211,0.4);
+    }
+
+    /* ANIMATE ON SCROLL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--rouge);
+      padding: 0.6rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 40s linear infinite;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.15rem;
+      color: var(--creme);
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 768px) {
+      .chapters-grid { grid-template-columns: 1fr; }
+      .chapter-card:first-child { grid-column: span 1; min-height: 350px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .chapters { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">1939–1945</a>
+    <ul class="nav-links">
+      <li><a href="origines.html">Origines</a></li>
+      <li><a href="batailles.html">Batailles</a></li>
+      <li><a href="holocauste.html">Holocauste</a></li>
+      <li><a href="resistance.html">Résistance</a></li>
+      <li><a href="impact.html">Impact</a></li>
+    </ul>
+  </nav>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <span class="ticker-inner">
+      ★ 1er Septembre 1939 — L'Allemagne envahit la Pologne &nbsp;&nbsp;★&nbsp;&nbsp; 8 Mai 1945 — Capitulation de l'Allemagne nazie &nbsp;&nbsp;★&nbsp;&nbsp; 6 Juin 1944 — Débarquement en Normandie &nbsp;&nbsp;★&nbsp;&nbsp; 6 Août 1945 — Bombe atomique sur Hiroshima &nbsp;&nbsp;★&nbsp;&nbsp; 70 à 85 millions de morts &nbsp;&nbsp;★&nbsp;&nbsp; Le conflit le plus meurtrier de l'histoire &nbsp;&nbsp;★&nbsp;&nbsp;
+      ★ 1er Septembre 1939 — L'Allemagne envahit la Pologne &nbsp;&nbsp;★&nbsp;&nbsp; 8 Mai 1945 — Capitulation de l'Allemagne nazie &nbsp;&nbsp;★&nbsp;&nbsp; 6 Juin 1944 — Débarquement en Normandie &nbsp;&nbsp;★&nbsp;&nbsp; 6 Août 1945 — Bombe atomique sur Hiroshima &nbsp;&nbsp;★&nbsp;&nbsp; 70 à 85 millions de morts &nbsp;&nbsp;★&nbsp;&nbsp; Le conflit le plus meurtrier de l'histoire &nbsp;&nbsp;★&nbsp;&nbsp;
+    </span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-lines"></div>
+    <div class="hero-content">
+      <p class="hero-date">1939 — 1945</p>
+      <h1 class="hero-title">
+        La Seconde
+        <span>Guerre Mondiale</span>
+      </h1>
+      <p class="hero-subtitle">Mémoire · Histoire · Héritage</p>
+    </div>
+    <div class="hero-scroll">DÉFILER</div>
+  </section>
+
+  <!-- CHAPTERS -->
+  <section class="chapters">
+    <p class="section-title reveal">Chapitres</p>
+    <h2 class="section-heading reveal">Explorez l'Histoire</h2>
+
+    <div class="chapters-grid">
+
+      <a href="origines.html" class="chapter-card reveal">
+        <img src="Bundesarchiv_Bild_183-H1216-0500-002,_Adolf_Hitler.jpg.webp" alt="Origines">
+        <div class="chapter-overlay">
+          <span class="chapter-num">Chapitre I</span>
+          <h3 class="chapter-title">Les Origines<br>du Conflit</h3>
+          <p class="chapter-desc">Montée du nazisme, humiliation du Traité de Versailles, crise économique mondiale — comment l'Europe a basculé dans la guerre.</p>
+          <span class="chapter-arrow">Lire le chapitre</span>
+        </div>
+      </a>
+
+      <a href="batailles.html" class="chapter-card reveal">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Into_the_Jaws_of_Death_23-0455M_edit.jpg/1200px-Into_the_Jaws_of_Death_23-0455M_edit.jpg" alt="Batailles">
+        <div class="chapter-overlay">
+          <span class="chapter-num">Chapitre II</span>
+          <h3 class="chapter-title">Les Grandes<br>Batailles</h3>
+          <p class="chapter-desc">Stalingrad, Normandie, Midway, El-Alamein — les tournants décisifs qui ont forgé le destin du monde.</p>
+          <span class="chapter-arrow">Lire le chapitre</span>
+        </div>
+      </a>
+
+      <a href="holocauste.html" class="chapter-card reveal">
+        <img src="AUSCHWITZ_CARTEL_FLAT_CMYK_AF_Web.png.webp" alt="Holocauste">
+        <div class="chapter-overlay">
+          <span class="chapter-num">Chapitre III</span>
+          <h3 class="chapter-title">L'Holocauste</h3>
+          <p class="chapter-desc">Six millions de Juifs exterminés. Un génocide sans précédent dans l'histoire de l'humanité.</p>
+          <span class="chapter-arrow">Lire le chapitre</span>
+        </div>
+      </a>
+
+      <a href="resistance.html" class="chapter-card reveal">
+        <img src="image.jpg" alt="Résistance">
+        <div class="chapter-overlay">
+          <span class="chapter-num">Chapitre IV</span>
+          <h3 class="chapter-title">La Résistance<br>& la Libération</h3>
+          <p class="chapter-desc">Les réseaux clandestins, les partisans, la France Libre et le sacrifice de ceux qui ont refusé l'occupation.</p>
+          <span class="chapter-arrow">Lire le chapitre</span>
+        </div>
+      </a>
+
+      <a href="impact.html" class="chapter-card reveal">
+        <img src="Wellerstein-Nagasaki.webp" alt="Impact">
+        <div class="chapter-overlay">
+          <span class="chapter-num">Chapitre V</span>
+          <h3 class="chapter-title">L'Impact sur<br>notre Monde</h3>
+          <p class="chapter-desc">ONU, droits de l'homme, Guerre Froide, décolonisation — comment 1945 a redessiné notre monde d'aujourd'hui.</p>
+          <span class="chapter-arrow">Lire le chapitre</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote-section">
+    <div class="quote-bg"></div>
+    <div class="quote-line"></div>
+    <blockquote class="reveal">
+      «&nbsp;Ceux qui ne peuvent pas se souvenir du passé sont condamnés à le répéter.&nbsp;»
+    </blockquote>
+    <cite class="reveal">— George Santayana, philosophe</cite>
+  </div>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="85">0</span>
+      <span class="stat-label">Millions de victimes</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="30">0</span>
+      <span class="stat-label">Nations impliquées</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="6">0</span>
+      <span class="stat-label">Millions de Juifs tués</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="6">0</span>
+      <span class="stat-label">Années de conflit</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">1939–1945</div>
+    <p>Site éducatif — Sources : Archives nationales, Bundesarchiv, Imperial War Museum, Wikimedia Commons</p>
+    <br>
+    <p>À la mémoire de toutes les victimes</p>
+  </footer>
+
+  <script>
+    // REVEAL ON SCROLL
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // COUNTER ANIMATION
+    const counters = document.querySelectorAll('.stat-num[data-target]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target);
+          let current = 0;
+          const increment = target / 60;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) { current = target; clearInterval(timer); }
+            el.textContent = Math.floor(current) + (target > 10 ? 'M' : '');
+          }, 30);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => counterObserver.observe(el));
+
+    // NAVBAR SCROLL EFFECT
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 100) {
+        nav.style.background = 'rgba(10,8,4,0.95)';
+      } else {
+        nav.style.background = 'linear-gradient(to bottom, rgba(10,8,4,0.9), transparent)';
+      }
+    });
+  </script>
+</body>
+</html>

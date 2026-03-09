@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>L'Holocauste | 1939–1945</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --noir: #050505;
+      --sepia: #c8a96e;
+      --brun: #4a3520;
+      --rouge: #8b1a1a;
+      --creme: #f0e6d3;
+      --gris: #141414;
+      --or: #d4a843;
+      --gris-fonce: #0f0f0f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--noir);
+      color: var(--creme);
+      font-family: 'Libre Baskerville', serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(5,5,5,0.97);
+      border-bottom: 1px solid rgba(200,169,110,0.1);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--or);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.78rem;
+      letter-spacing: 0.15rem;
+      color: var(--creme);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--or); }
+
+    /* HERO - TRÈS SOMBRE */
+    .page-hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 0 6rem 8rem;
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('AUSCHWITZ_CARTEL_FLAT_CMYK_AF_Web.png.webp');
+      background-size: cover;
+      background-position: center;
+      filter: sepia(40%) brightness(0.15) contrast(1.5);
+    }
+
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--noir) 30%, rgba(5,5,5,0.5) 70%, var(--noir) 100%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .chapter-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.4rem;
+      color: var(--rouge);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      color: var(--creme);
+      line-height: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    .hero-statement {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: rgba(200,169,110,0.8);
+      line-height: 1.6;
+      border-left: 2px solid var(--rouge);
+      padding-left: 1.5rem;
+    }
+
+    /* WARNING BAR */
+    .warning-bar {
+      background: #1a0000;
+      border-top: 1px solid var(--rouge);
+      border-bottom: 1px solid var(--rouge);
+      padding: 1.2rem 4rem;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.78rem;
+      letter-spacing: 0.15rem;
+      color: rgba(200,169,110,0.7);
+      text-align: center;
+    }
+
+    /* CONTENT */
+    .content-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 7rem 4rem;
+    }
+
+    /* MEMORIAL NUMBERS */
+    .memorial-numbers {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid rgba(139,26,26,0.4);
+      margin-bottom: 7rem;
+    }
+
+    .memorial-num {
+      padding: 3rem 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(139,26,26,0.3);
+      position: relative;
+    }
+
+    .memorial-num:last-child { border-right: none; }
+
+    .memorial-num::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; right: auto;
+      width: 30px;
+      height: 2px;
+      background: var(--rouge);
+      transform: translateX(-50%);
+    }
+
+    .memorial-figure {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--rouge);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+
+    .memorial-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 0.15rem;
+      color: rgba(200,169,110,0.7);
+      text-transform: uppercase;
+      line-height: 1.5;
+    }
+
+    /* ARTICLE SECTIONS */
+    .article-section {
+      margin-bottom: 6rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(200,169,110,0.2);
+    }
+
+    h2 small {
+      display: block;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.3rem;
+      color: var(--rouge);
+      margin-bottom: 0.5rem;
+      font-style: normal;
+    }
+
+    p {
+      line-height: 1.95;
+      color: rgba(240,230,211,0.75);
+      margin-bottom: 1.4rem;
+      font-size: 0.95rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 4rem;
+      margin-bottom: 5rem;
+      align-items: start;
+    }
+
+    .archive-img {
+      position: relative;
+    }
+
+    .archive-img img {
+      width: 100%;
+      object-fit: cover;
+      filter: sepia(30%) brightness(0.6) contrast(1.1);
+      display: block;
+    }
+
+    .archive-caption {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 0.1rem;
+      color: rgba(200,169,110,0.5);
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(200,169,110,0.15);
+      line-height: 1.5;
+    }
+
+    /* CAMPS LIST */
+    .camps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(200,169,110,0.1);
+      margin: 4rem 0;
+      border: 1px solid rgba(200,169,110,0.1);
+    }
+
+    .camp-item {
+      background: var(--gris-fonce);
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .camp-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 0.3rem;
+    }
+
+    .camp-location {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 0.2rem;
+      color: var(--rouge);
+      margin-bottom: 1rem;
+    }
+
+    .camp-victims {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--rouge);
+      margin-bottom: 0.3rem;
+    }
+
+    .camp-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.65rem;
+      letter-spacing: 0.1rem;
+      color: rgba(200,169,110,0.5);
+    }
+
+    /* TESTIMONY */
+    .testimony {
+      margin: 5rem 0;
+      padding: 4rem;
+      background: #0a0000;
+      border-left: 3px solid var(--rouge);
+      position: relative;
+    }
+
+    .testimony::before {
+      content: '"';
+      position: absolute;
+      top: 1rem;
+      left: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: var(--rouge);
+      opacity: 0.3;
+      line-height: 1;
+    }
+
+    .testimony-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--creme);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimony-author {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.2rem;
+      color: var(--sepia);
+    }
+
+    /* CANDLES ANIMATION */
+    .memorial-candles {
+      padding: 6rem 4rem;
+      text-align: center;
+      background: #030303;
+    }
+
+    .candles-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 0.5rem;
+    }
+
+    .candles-sub {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.3rem;
+      color: var(--sepia);
+      margin-bottom: 4rem;
+    }
+
+    .candles-row {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .candle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .candle-flame {
+      width: 12px;
+      height: 20px;
+      background: radial-gradient(ellipse at center, #fff7a0, #ffd700, #ff8c00);
+      border-radius: 50% 50% 30% 30%;
+      animation: flicker 2s ease-in-out infinite;
+      box-shadow: 0 0 15px 5px rgba(255, 200, 0, 0.4);
+    }
+
+    .candle:nth-child(2) .candle-flame { animation-delay: 0.3s; }
+    .candle:nth-child(3) .candle-flame { animation-delay: 0.7s; }
+    .candle:nth-child(4) .candle-flame { animation-delay: 1.1s; }
+    .candle:nth-child(5) .candle-flame { animation-delay: 0.5s; }
+    .candle:nth-child(6) .candle-flame { animation-delay: 1.4s; }
+
+    @keyframes flicker {
+      0%, 100% { transform: scaleX(1) scaleY(1) translateY(0); opacity: 1; }
+      25% { transform: scaleX(0.8) scaleY(1.1) translateY(-2px); opacity: 0.9; }
+      50% { transform: scaleX(1.1) scaleY(0.9) translateY(1px); opacity: 1; }
+      75% { transform: scaleX(0.9) scaleY(1.05) translateY(-1px); opacity: 0.95; }
+    }
+
+    .candle-body {
+      width: 14px;
+      height: 60px;
+      background: linear-gradient(to right, #ddd, #fff, #bbb);
+      border-radius: 2px;
+    }
+
+    .candle-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.65rem;
+      letter-spacing: 0.1rem;
+      color: rgba(200,169,110,0.6);
+      text-align: center;
+      max-width: 80px;
+    }
+
+    /* PAGE NAV */
+    .page-nav {
+      padding: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(200,169,110,0.1);
+    }
+
+    .page-nav a {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.85rem;
+      letter-spacing: 0.2rem;
+      color: var(--sepia);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .page-nav a:hover { color: var(--or); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; gap: 2rem; }
+      .memorial-numbers { grid-template-columns: repeat(2, 1fr); }
+      .camps-grid { grid-template-columns: 1fr; }
+      .content-wrap { padding: 5rem 1.5rem; }
+      .page-hero { padding: 0 2rem 5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">1939–1945</a>
+    <ul class="nav-links">
+      <li><a href="origines.html">Origines</a></li>
+      <li><a href="batailles.html">Batailles</a></li>
+      <li><a href="holocauste.html" class="active">Holocauste</a></li>
+      <li><a href="resistance.html">Résistance</a></li>
+      <li><a href="impact.html">Impact</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="chapter-label">Chapitre III</span>
+      <h1>La Shoah<br>L'Holocauste</h1>
+      <p class="hero-statement">
+        Six millions de Juifs assassinés. Des millions de Roms, d'handicapés, d'homosexuels, 
+        de prisonniers politiques. Un crime contre l'humanité d'une ampleur sans précédent.
+      </p>
+    </div>
+  </section>
+
+  <div class="warning-bar">
+    ⚠ Cette page contient des informations historiques sur un génocide. Le contenu est présenté dans un but d'éducation et de devoir de mémoire.
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- MEMORIAL NUMBERS -->
+    <div class="memorial-numbers reveal">
+      <div class="memorial-num">
+        <span class="memorial-figure">6M</span>
+        <span class="memorial-label">Juifs assassinés</span>
+      </div>
+      <div class="memorial-num">
+        <span class="memorial-figure">1 500</span>
+        <span class="memorial-label">Ghettos créés en Europe</span>
+      </div>
+      <div class="memorial-num">
+        <span class="memorial-figure">6</span>
+        <span class="memorial-label">Centres d'extermination</span>
+      </div>
+      <div class="memorial-num">
+        <span class="memorial-figure">11M+</span>
+        <span class="memorial-label">Victimes totales de la persécution nazie</span>
+      </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="article-section two-col reveal">
+      <div>
+        <h2><small>Les origines</small>De la persécution à l'extermination</h2>
+        <p>La politique nazie envers les Juifs évolue par étapes entre 1933 et 1942. Les premières années 
+        sont celles de l'exclusion légale : boycott des commerces juifs, Lois de Nuremberg (1935), 
+        obligation du port de l'étoile jaune. L'objectif initial est de pousser les Juifs à émigrer.</p>
+        <p>La Nuit de Cristal (9-10 novembre 1938) marque un tournant : la violence de masse 
+        est désormais ouverte et organisée par l'État. Après l'invasion de la Pologne (1939) et 
+        de l'URSS (1941), la machine génocidaire s'emballe. Des unités mobiles de tuerie 
+        (Einsatzgruppen) massacrent des centaines de milliers de Juifs soviétiques.</p>
+        <p>En janvier 1942, lors de la Conférence de Wannsee, les hauts dirigeants nazis coordonnent 
+        la «&nbsp;Solution Finale de la Question Juive&nbsp;» : l'extermination systématique et industrielle 
+        de tous les Juifs d'Europe.</p>
+      </div>
+      <div class="archive-img">
+        <img src="AUSCHWITZ_CARTEL_FLAT_CMYK_AF_Web.png.webp" alt="Camp d'Auschwitz-Birkenau">
+        <div class="archive-caption">▲ Vue aérienne du camp d'Auschwitz-Birkenau, 1945. Ce complexe concentrationnaire fut le plus meurtrier de l'Histoire. — Imperial War Museum</div>
+      </div>
+    </div>
+
+    <!-- LES CAMPS -->
+    <h2 class="reveal"><small>Les lieux du crime</small>Les centres d'extermination</h2>
+
+    <div class="camps-grid reveal">
+      <div class="camp-item">
+        <div class="camp-name">Auschwitz-Birkenau</div>
+        <div class="camp-location">Pologne occupée</div>
+        <div class="camp-victims">1,1M</div>
+        <div class="camp-label">Victimes estimées — dont 90% de Juifs</div>
+      </div>
+      <div class="camp-item">
+        <div class="camp-name">Treblinka</div>
+        <div class="camp-location">Pologne occupée</div>
+        <div class="camp-victims">700 000</div>
+        <div class="camp-label">Victimes — 2e camp le plus meurtrier</div>
+      </div>
+      <div class="camp-item">
+        <div class="camp-name">Belzec</div>
+        <div class="camp-location">Pologne occupée</div>
+        <div class="camp-victims">430 000</div>
+        <div class="camp-label">Victimes — presque exclusivement juives</div>
+      </div>
+      <div class="camp-item">
+        <div class="camp-name">Sobibor</div>
+        <div class="camp-location">Pologne occupée</div>
+        <div class="camp-victims">170 000</div>
+        <div class="camp-label">Victimes — Opération Reinhard</div>
+      </div>
+      <div class="camp-item">
+        <div class="camp-name">Chelmno</div>
+        <div class="camp-location">Pologne occupée</div>
+        <div class="camp-victims">150 000</div>
+        <div class="camp-label">Victimes — premier camp d'extermination</div>
+      </div>
+      <div class="camp-item">
+        <div class="camp-name">Majdanek</div>
+        <div class="camp-location">Pologne occupée</div>
+        <div class="camp-victims">60 000</div>
+        <div class="camp-label">Victimes — libéré en juillet 1944</div>
+      </div>
+    </div>
+
+    <!-- TESTIMONY -->
+    <div class="testimony reveal">
+      <p class="testimony-text">
+        «&nbsp;Nous savions. Nous ne comprenions pas. Nous étions jeunes, nous voulions 
+        vivre, et soudain la mort était partout. Non par accident, non par maladie — 
+        organisée, planifiée, industrielle. Comment croire cela possible ?&nbsp;»
+      </p>
+      <div class="testimony-author">— Témoignage d'Elie Wiesel, survivant d'Auschwitz-Birkenau, lauréat du Prix Nobel de la Paix 1986</div>
+    </div>
+
+    <!-- LIBERATION -->
+    <div class="article-section two-col reveal">
+      <div>
+        <h2><small>Janvier–Mai 1945</small>La Libération des Camps</h2>
+        <p>À mesure que les Alliés avancent, ils découvrent l'horreur des camps. Les soldats soviétiques 
+        libèrent Auschwitz-Birkenau le 27 janvier 1945 — ils y trouvent 7 000 survivants squelettiques et 
+        des tonnes de cheveux, lunettes, chaussures appartenant aux victimes.</p>
+        <p>En Allemagne, les Américains libèrent Buchenwald (11 avril), Dachau (29 avril). 
+        Les Britanniques arrivent à Bergen-Belsen le 15 avril 1945, où sévit un typhus meurtrier. 
+        Le général Eisenhower, bouleversé, ordonne que des milliers de soldats et de civils allemands 
+        visitent les camps pour qu'ils ne puissent jamais nier.</p>
+        <p>Le 27 janvier est aujourd'hui la <strong>Journée Internationale de Commémoration des 
+        victimes de l'Holocauste</strong>, proclamée par les Nations Unies en 2005.</p>
+      </div>
+      <div class="archive-img">
+        <img src="enfants_0.jpg" alt="Libération d'Auschwitz">
+        <div class="archive-caption">▲ Enfants survivants à la libération d'Auschwitz-Birkenau, janvier 1945 — Bundesarchiv / Mémorial d'Auschwitz</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MEMORIAL CANDLES -->
+  <section class="memorial-candles">
+    <h2 class="candles-title">En mémoire des victimes</h2>
+    <p class="candles-sub">À la lumière de six millions de bougies</p>
+    <div class="candles-row">
+      <div class="candle">
+        <div class="candle-flame"></div>
+        <div class="candle-body"></div>
+        <div class="candle-label">Pour les enfants</div>
+      </div>
+      <div class="candle">
+        <div class="candle-flame"></div>
+        <div class="candle-body"></div>
+        <div class="candle-label">Pour les femmes</div>
+      </div>
+      <div class="candle">
+        <div class="candle-flame"></div>
+        <div class="candle-body"></div>
+        <div class="candle-label">Pour les hommes</div>
+      </div>
+      <div class="candle">
+        <div class="candle-flame"></div>
+        <div class="candle-body"></div>
+        <div class="candle-label">Pour les Roms</div>
+      </div>
+      <div class="candle">
+        <div class="candle-flame"></div>
+        <div class="candle-body"></div>
+        <div class="candle-label">Pour les résistants</div>
+      </div>
+      <div class="candle">
+        <div class="candle-flame"></div>
+        <div class="candle-body"></div>
+        <div class="candle-label">Pour tous les autres</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-nav">
+    <a href="batailles.html">← Les Batailles</a>
+    <a href="resistance.html">La Résistance →</a>
+  </div>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.05 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

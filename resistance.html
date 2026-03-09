@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Résistance | 1939–1945</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --noir: #0a0804;
+      --sepia: #c8a96e;
+      --brun: #4a3520;
+      --rouge: #8b1a1a;
+      --creme: #f0e6d3;
+      --gris: #1a1a14;
+      --or: #d4a843;
+      --bleu-nuit: #0d1520;
+      --vert-maquis: #1a2a14;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--noir);
+      color: var(--creme);
+      font-family: 'Libre Baskerville', serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(10,8,4,0.95);
+      border-bottom: 1px solid rgba(200,169,110,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--or);
+      text-decoration: none;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+    .nav-links a {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.78rem;
+      letter-spacing: 0.15rem;
+      color: var(--creme);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--or); }
+
+    /* HERO */
+    .page-hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Liberation-de-Paris-25-aout-1944.jpg/1280px-Liberation-de-Paris-25-aout-1944.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: sepia(60%) brightness(0.3) contrast(1.3);
+      animation: slowZoom 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom { from{transform:scale(1)} to{transform:scale(1.06)} }
+
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(10,8,4,0.95) 40%, transparent 80%),
+                  linear-gradient(to top, var(--noir) 0%, transparent 40%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 6rem;
+      max-width: 700px;
+    }
+
+    .chapter-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.4rem;
+      color: var(--or);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      color: var(--creme);
+      line-height: 0.95;
+      margin-bottom: 2rem;
+    }
+
+    .page-hero h1 em {
+      font-style: italic;
+      color: var(--or);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(240,230,211,0.7);
+      max-width: 500px;
+    }
+
+    /* MORSE CODE ANIMATION */
+    .morse-bar {
+      background: var(--vert-maquis);
+      padding: 1rem 4rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .morse-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 0.2rem;
+      color: rgba(200,169,110,0.6);
+      white-space: nowrap;
+    }
+
+    .morse-dots {
+      display: flex;
+      gap: 4px;
+      animation: none;
+    }
+
+    .dot, .dash {
+      background: var(--or);
+      height: 4px;
+      border-radius: 2px;
+    }
+
+    .dot { width: 6px; }
+    .dash { width: 18px; }
+
+    /* CONTENT */
+    .content-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 4rem;
+    }
+
+    .intro-block {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 5rem;
+      margin-bottom: 7rem;
+      align-items: center;
+    }
+
+    .intro-lead {
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: var(--sepia);
+      font-style: italic;
+      border-left: 3px solid var(--or);
+      padding-left: 2rem;
+    }
+
+    .intro-stat {
+      text-align: center;
+      padding: 3rem;
+      border: 1px solid rgba(200,169,110,0.2);
+    }
+
+    .intro-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 900;
+      color: var(--or);
+      display: block;
+      line-height: 1;
+    }
+
+    .intro-stat-label {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.2rem;
+      color: var(--sepia);
+      margin-top: 0.8rem;
+    }
+
+    /* FIGURES SECTION */
+    .figures-section {
+      margin-bottom: 7rem;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 3rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(200,169,110,0.2);
+    }
+
+    .section-heading small {
+      display: block;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.3rem;
+      color: var(--rouge);
+      margin-bottom: 0.5rem;
+    }
+
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(200,169,110,0.08);
+    }
+
+    .figure-card {
+      background: var(--gris);
+      padding: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .figure-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: top;
+      filter: sepia(60%) brightness(0.5) contrast(1.1);
+      display: block;
+      transition: filter 0.5s, transform 0.7s;
+    }
+
+    .figure-card:hover .figure-img {
+      filter: sepia(20%) brightness(0.7);
+      transform: scale(1.04);
+    }
+
+    .figure-info {
+      padding: 2rem;
+      position: relative;
+    }
+
+    .figure-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 0.3rem;
+    }
+
+    .figure-role {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 0.2rem;
+      color: var(--or);
+      margin-bottom: 1rem;
+    }
+
+    .figure-desc {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: rgba(240,230,211,0.6);
+    }
+
+    /* TWO COL TEXT */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-bottom: 6rem;
+      align-items: start;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    h2 small {
+      display: block;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.72rem;
+      letter-spacing: 0.3rem;
+      color: var(--or);
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      line-height: 1.9;
+      color: rgba(240,230,211,0.75);
+      margin-bottom: 1.3rem;
+      font-size: 0.9rem;
+    }
+
+    .archive-img img {
+      width: 100%;
+      filter: sepia(50%) brightness(0.6) contrast(1.1);
+      display: block;
+    }
+
+    .archive-caption {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.7rem;
+      letter-spacing: 0.1rem;
+      color: rgba(200,169,110,0.5);
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(200,169,110,0.1);
+    }
+
+    /* LIBERATION SECTION */
+    .liberation {
+      padding: 7rem 4rem;
+      background: var(--gris);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .liberation::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Liberation-de-Paris-25-aout-1944.jpg/1280px-Liberation-de-Paris-25-aout-1944.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: sepia(80%) brightness(0.1);
+      z-index: 0;
+    }
+
+    .liberation-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .liberation-date {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(5rem, 15vw, 12rem);
+      font-weight: 900;
+      color: var(--or);
+      line-height: 1;
+      opacity: 0.9;
+      display: block;
+    }
+
+    .liberation-event {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 3rem);
+      color: var(--creme);
+      margin: 1rem 0 2rem;
+    }
+
+    .liberation-text {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: rgba(240,230,211,0.8);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* PAGE NAV */
+    .page-nav {
+      padding: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(200,169,110,0.15);
+    }
+
+    .page-nav a {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.85rem;
+      letter-spacing: 0.2rem;
+      color: var(--sepia);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .page-nav a:hover { color: var(--or); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .intro-block, .two-col { grid-template-columns: 1fr; }
+      .figures-grid { grid-template-columns: 1fr; }
+      .content-wrap { padding: 5rem 1.5rem; }
+      .page-hero-content { padding: 0 2rem; }
+      .liberation { padding: 5rem 1.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">1939–1945</a>
+    <ul class="nav-links">
+      <li><a href="origines.html">Origines</a></li>
+      <li><a href="batailles.html">Batailles</a></li>
+      <li><a href="holocauste.html">Holocauste</a></li>
+      <li><a href="resistance.html" class="active">Résistance</a></li>
+      <li><a href="impact.html">Impact</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="chapter-label">Chapitre IV</span>
+      <h1>La Résistance<br><em>& la Libération</em></h1>
+      <p class="hero-desc">
+        Dans l'obscurité de l'Occupation, des hommes et des femmes ont choisi de résister. 
+        Au péril de leur vie, ils ont gardé vivante la flamme de la liberté.
+      </p>
+    </div>
+  </section>
+
+  <!-- MORSE BAR -->
+  <div class="morse-bar">
+    <span class="morse-label">SIGNAL DE RÉSISTANCE — CODE MORSE :</span>
+    <!-- ... — ... = S.O.S -->
+    <div class="morse-dots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div style="width:10px"></div>
+      <div class="dash"></div><div class="dash"></div><div class="dash"></div>
+      <div style="width:10px"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div style="width:20px"></div>
+      <div class="dash"></div><div class="dot"></div>
+      <div style="width:10px"></div>
+      <div class="dot"></div><div class="dash"></div>
+      <div style="width:10px"></div>
+      <div class="dash"></div><div class="dot"></div>
+      <div style="width:10px"></div>
+      <div class="dash"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <span class="morse-label">— LIBERTÉ</span>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- INTRO -->
+    <div class="intro-block reveal">
+      <p class="intro-lead">
+        Sous l'occupation nazie, dans des pays entiers réduits au silence, des milliers de résistants 
+        ont choisi une voie périlleuse : refuser. Refuser d'obéir, refuser de se soumettre, refuser que 
+        l'oppression soit le dernier mot de l'histoire. Leur combat a été discret, souterrain, souvent fatal.
+      </p>
+      <div class="intro-stat">
+        <span class="intro-stat-num">200 000</span>
+        <div class="intro-stat-label">Résistants reconnus en France</div>
+      </div>
+    </div>
+
+    <!-- FIGURES -->
+    <div class="figures-section reveal">
+      <h2 class="section-heading"><small>Portraits</small>Visages de la Résistance</h2>
+      <div class="figures-grid">
+        <div class="figure-card">
+          <img class="figure-img" src="images.jpg" alt="Charles de Gaulle">
+          <div class="figure-info">
+            <div class="figure-name">Charles de Gaulle</div>
+            <div class="figure-role">Chef de la France Libre</div>
+            <p class="figure-desc">Le 18 juin 1940, depuis Londres, de Gaulle lance son célèbre appel à la résistance sur la BBC. Il incarne la continuité de la France combattante et structure les Forces Françaises Libres.</p>
+          </div>
+        </div>
+        <div class="figure-card">
+          <img class="figure-img" src="images.webp" alt="Jean Moulin">
+          <div class="figure-info">
+            <div class="figure-name">Jean Moulin</div>
+            <div class="figure-role">Chef du CNR — Martyr de la Résistance</div>
+            <p class="figure-desc">Préfet devenu résistant, parachuté en France, il unifie les mouvements de résistance sous le Conseil National de la Résistance (1943). Arrêté par la Gestapo, il mourra sous la torture sans jamais parler.</p>
+          </div>
+        </div>
+        <div class="figure-card">
+          <img class="figure-img" src="26901debb30ea03f0aa833c9de6b81e9-1715872262.webp" alt="Résistante">
+          <div class="figure-info">
+            <div class="figure-name">Les Femmes de l'Ombre</div>
+            <div class="figure-role">Agentes, passeuses, informatrices</div>
+            <p class="figure-desc">Des milliers de femmes ont joué un rôle essentiel : passages de messages, hébergement de soldats alliés, fabrication de faux papiers. Souvent oubliées de l'histoire officielle, leur courage fut inestimable.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAQUIS -->
+    <div class="two-col reveal">
+      <div>
+        <h2><small>Le maquis</small>La Résistance Intérieure</h2>
+        <p>En France occupée, la résistance prend mille formes. Les réseaux clandestins transmettent 
+        des renseignements aux Alliés, sabotent voies ferrées et installations allemandes, impriment 
+        des journaux interdits, hébergent des pilotes alliés abattus.</p>
+        <p>À partir de 1942, le Service du Travail Obligatoire (STO) pousse des milliers de jeunes 
+        à fuir dans les forêts et les montagnes : ce sont les maquisards. Les maquis du Vercors, 
+        de l'Ain, du Limousin deviennent des symboles de la résistance armée.</p>
+        <p>Les partisans soviétiques, les résistants polonais de l'Armia Krajowa, les partisans 
+        yougoslaves de Tito — partout en Europe, des hommes et des femmes combattent dans l'ombre, 
+        souvent au prix de représailles terribles contre les populations civiles.</p>
+      </div>
+      <div class="archive-img">
+        <img src="image (1).jpg" alt="Maquisards">
+        <div class="archive-caption">▲ Maquisards de Montagne Noire (Tarn), 1944 — Archives nationales</div>
+      </div>
+    </div>
+
+    <!-- FRANCE LIBRE -->
+    <div class="two-col reveal" style="direction:rtl">
+      <div style="direction:ltr">
+        <h2><small>Londres 1940–1944</small>La France Libre</h2>
+        <p>Le 18 juin 1940, au soir de la capitulation française, un général inconnu monte au 
+        micro de la BBC : Charles de Gaulle. Son appel est entendu par peu de Français ce soir-là — 
+        mais son message restera gravé dans l'histoire : «&nbsp;La France a perdu une bataille ! 
+        Mais la France n'a pas perdu la guerre !&nbsp;»</p>
+        <p>À partir de Londres, de Gaulle organise les Forces Françaises Libres (FFL) et maintient 
+        la France dans la guerre aux côtés des Alliés. Les troupes françaises libres combattent 
+        en Afrique du Nord, en Italie, en Normandie, puis libèrent Paris en août 1944.</p>
+        <p>La BBC joue un rôle crucial, diffusant chaque soir des «&nbsp;messages personnels&nbsp;» codés 
+        — instructions pour les réseaux de résistance. «&nbsp;Les carottes sont cuites&nbsp;», 
+        «&nbsp;Jean a une longue moustache&nbsp;»...</p>
+      </div>
+      <div class="archive-img" style="direction:ltr">
+        <img src="MjAxOTA4NjhkMzVhNDYyOWY2ZjQwMTBhNTU5MjcxMjEzMGIyNGE.jpg" alt="Libération de Paris">
+        <div class="archive-caption">▲ Chars de la 2e Division Blindée du Général Leclerc entrant dans Paris, 25 août 1944 — Archives nationales françaises</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LIBERATION BLOCK -->
+  <section class="liberation">
+    <div class="liberation-content reveal">
+      <span class="liberation-date">25.08</span>
+      <div class="liberation-event">Libération de Paris — 1944</div>
+      <p class="liberation-text">
+        Le 25 août 1944, après quatre ans d'occupation, Paris est libéré. 
+        Le général Leclerc entre dans la capitale avec sa 2e DB. 
+        Charles de Gaulle descend les Champs-Élysées sous une foule en délire. 
+        La France reprend souffle, mais la guerre n'est pas encore finie.
+      </p>
+    </div>
+  </section>
+
+  <div class="page-nav">
+    <a href="holocauste.html">← L'Holocauste</a>
+    <a href="impact.html">L'Impact sur notre monde →</a>
+  </div>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        }
+      });
+    }, { threshold: 0.05 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

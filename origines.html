@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Origines | 1939–1945</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Special+Elite&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --noir: #0a0804;
+      --sepia: #c8a96e;
+      --brun: #4a3520;
+      --rouge: #8b1a1a;
+      --creme: #f0e6d3;
+      --gris: #2a2520;
+      --or: #d4a843;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--noir);
+      color: var(--creme);
+      font-family: 'Libre Baskerville', serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: rgba(10,8,4,0.95);
+      border-bottom: 1px solid rgba(200,169,110,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--or);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.78rem;
+      letter-spacing: 0.15rem;
+      color: var(--creme);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--or); }
+
+    /* PAGE HERO */
+    .page-hero {
+      height: 70vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 6rem 6rem 5rem;
+      overflow: hidden;
+      margin-top: 0;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('Bundesarchiv_Bild_183-1989-0322-506,_Adolf_Hitler,_Kinderbild_retouched (1).jpg');
+      background-size: cover;
+      background-position: center top;
+      filter: sepia(70%) brightness(0.25) contrast(1.3);
+      animation: slowZoom 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(10,8,4,0.7) 0%, transparent 50%),
+                  linear-gradient(to top, var(--noir) 0%, transparent 60%);
+    }
+
+    .page-hero-content { position: relative; z-index: 2; }
+
+    .breadcrumb {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.75rem;
+      letter-spacing: 0.3rem;
+      color: var(--rouge);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .breadcrumb a { color: var(--sepia); text-decoration: none; }
+
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--creme);
+    }
+
+    .page-hero h1 em {
+      font-style: italic;
+      color: var(--sepia);
+      display: block;
+    }
+
+    /* CONTENT */
+    .content-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6rem 4rem;
+    }
+
+    .lead {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: var(--sepia);
+      font-style: italic;
+      border-left: 3px solid var(--rouge);
+      padding-left: 2rem;
+      margin-bottom: 5rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-bottom: 6rem;
+      align-items: start;
+    }
+
+    .two-col.reverse { direction: rtl; }
+    .two-col.reverse > * { direction: ltr; }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--creme);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    h2 .num {
+      display: block;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.3rem;
+      color: var(--rouge);
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      line-height: 1.9;
+      color: rgba(240,230,211,0.8);
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .archive-img {
+      width: 100%;
+      position: relative;
+    }
+
+    .archive-img img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      filter: sepia(50%) brightness(0.7) contrast(1.1);
+      display: block;
+    }
+
+    .archive-img::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border: 1px solid rgba(200,169,110,0.3);
+      z-index: -1;
+    }
+
+    .archive-caption {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.72rem;
+      letter-spacing: 0.15rem;
+      color: var(--sepia);
+      margin-top: 1rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(200,169,110,0.2);
+    }
+
+    /* TIMELINE */
+    .timeline-section {
+      padding: 6rem 4rem;
+      background: var(--gris);
+      position: relative;
+    }
+
+    .timeline-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--sepia), transparent);
+    }
+
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--creme);
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .timeline {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--rouge), var(--sepia), var(--rouge));
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .tl-item::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0.5rem;
+      width: 12px; height: 12px;
+      background: var(--rouge);
+      border: 2px solid var(--sepia);
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+
+    .tl-item:nth-child(odd) .tl-content { grid-column: 1; text-align: right; }
+    .tl-item:nth-child(odd) .tl-year { grid-column: 2; }
+    .tl-item:nth-child(even) .tl-content { grid-column: 2; order: 2; }
+    .tl-item:nth-child(even) .tl-year { grid-column: 1; order: 1; text-align: right; }
+
+    .tl-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--rouge);
+      opacity: 0.4;
+      line-height: 1;
+      padding-top: 0.2rem;
+    }
+
+    .tl-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--or);
+      margin-bottom: 0.5rem;
+    }
+
+    .tl-content p {
+      font-size: 0.85rem;
+      color: rgba(240,230,211,0.6);
+      margin: 0;
+    }
+
+    /* PULL QUOTE */
+    .pull-quote {
+      margin: 5rem 0;
+      padding: 4rem;
+      border-top: 1px solid var(--rouge);
+      border-bottom: 1px solid var(--rouge);
+      text-align: center;
+    }
+
+    .pull-quote q {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-style: italic;
+      color: var(--creme);
+      line-height: 1.4;
+    }
+
+    .pull-quote footer {
+      margin-top: 1.5rem;
+      font-family: 'Special Elite', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.2rem;
+      color: var(--sepia);
+      border: none;
+      padding: 0;
+      text-align: center;
+    }
+
+    /* NAV PAGES */
+    .page-nav {
+      padding: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(200,169,110,0.15);
+    }
+
+    .page-nav a {
+      font-family: 'Special Elite', cursive;
+      font-size: 0.85rem;
+      letter-spacing: 0.2rem;
+      color: var(--sepia);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .page-nav a:hover { color: var(--or); }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; gap: 3rem; }
+      .two-col.reverse { direction: ltr; }
+      .page-hero { padding: 6rem 2rem 3rem; height: auto; min-height: 50vh; padding-top: 7rem; }
+      .content-wrap { padding: 4rem 1.5rem; }
+      .timeline-section { padding: 4rem 1.5rem; }
+      .timeline::before { left: 0; }
+      .tl-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .tl-item::after { left: -6px; }
+      .tl-item:nth-child(odd) .tl-content,
+      .tl-item:nth-child(even) .tl-content { grid-column: 1; text-align: left; }
+      .tl-item:nth-child(odd) .tl-year,
+      .tl-item:nth-child(even) .tl-year { grid-column: 1; text-align: left; order: -1; }
+      .tl-year { font-size: 2rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">1939–1945</a>
+    <ul class="nav-links">
+      <li><a href="origines.html" class="active">Origines</a></li>
+      <li><a href="batailles.html">Batailles</a></li>
+      <li><a href="holocauste.html">Holocauste</a></li>
+      <li><a href="resistance.html">Résistance</a></li>
+      <li><a href="impact.html">Impact</a></li>
+    </ul>
+  </nav>
+
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <div class="breadcrumb"><a href="index.html">Accueil</a> &nbsp;/&nbsp; Chapitre I</div>
+      <h1>Les Origines<br><em>du Conflit</em></h1>
+    </div>
+  </section>
+
+  <div class="content-wrap">
+    <p class="lead reveal">
+      La Seconde Guerre Mondiale ne surgit pas de nulle part. Elle est le produit d'une décennie de crises, 
+      de rancœurs nationales, d'idéologies extrémistes et de lâchetés diplomatiques qui ont transformé 
+      un continent fragilisé en poudrière.
+    </p>
+
+    <!-- VERSAILLES -->
+    <div class="two-col reveal">
+      <div>
+        <h2><span class="num">01 — Versailles</span>Le Traité humiliant de 1919</h2>
+        <p>Le Traité de Versailles, signé le 28 juin 1919, met fin à la Première Guerre Mondiale. Mais pour l'Allemagne, 
+        il représente une humiliation nationale sans précédent. L'article 231, dit «&nbsp;clause de culpabilité de guerre&nbsp;», 
+        contraint l'Allemagne à accepter seule la responsabilité du conflit.</p>
+        <p>Les réparations imposées s'élèvent à 132 milliards de marks-or — une somme colossale qui ruine 
+        l'économie allemande et nourrit un ressentiment profond dans la population. La perte de 13% du territoire 
+        national et de 10% de la population achève de convaincre les Allemands qu'ils ont été victimes d'un «&nbsp;diktat&nbsp;».</p>
+        <p>Ce sentiment d'injustice sera méthodiquement exploité par Adolf Hitler dans sa montée au pouvoir.</p>
+      </div>
+      <div class="archive-img">
+        <img src="Treaty_of_Versailles_Signing,_Hall_of_Mirrors.jpg" alt="Signature du Traité de Versailles">
+        <div class="archive-caption">▲ Signature du Traité de Versailles dans la Galerie des Glaces, 28 juin 1919 — Bundesarchiv</div>
+      </div>
+    </div>
+
+    <!-- WEIMAR -->
+    <div class="two-col reverse reveal">
+      <div>
+        <h2><span class="num">02 — La République</span>L'Agonie de Weimar</h2>
+        <p>La République de Weimar (1919-1933) est une démocratie fragile née dans la défaite. Elle doit faire face 
+        simultanément à l'hyperinflation catastrophique de 1923, aux tentatives de putsch (dont celui d'Hitler en 
+        novembre 1923, le «&nbsp;Putsch de la brasserie&nbsp;»), et à la Grande Dépression de 1929.</p>
+        <p>En 1933, le taux de chômage atteint 30%. Des millions d'Allemands, désespérés, se tournent vers les 
+        partis extrémistes. Le Parti National-Socialiste (NSDAP) d'Adolf Hitler passe de 2,6% des voix en 1928 
+        à 37,4% en juillet 1932 — une ascension fulgurante portée par la détresse sociale.</p>
+        <p>Le 30 janvier 1933, le Président Hindenburg nomme Hitler Chancelier du Reich. La démocratie alemande 
+        vient de signer son arrêt de mort.</p>
+      </div>
+      <div class="archive-img">
+        <img src="0701982149488-web-tete.jpg" alt="Hyperinflation allemande">
+        <div class="archive-caption">▲ Boutiques fermées durant l'hyperinflation, Berlin 1923 — Archives fédérales allemandes</div>
+      </div>
+    </div>
+
+    <div class="pull-quote reveal">
+      <q>Si vous me donnez le pouvoir, je vous rendrai votre grandeur.</q>
+      <footer>— Adolf Hitler, discours de campagne, 1932</footer>
+    </div>
+
+    <!-- NAZISME -->
+    <div class="two-col reveal">
+      <div>
+        <h2><span class="num">03 — L'idéologie</span>La Montée du Nazisme</h2>
+        <p>Le national-socialisme est une idéologie totalitaire fondée sur le racisme, l'antisémitisme virulent, 
+        le nationalisme exacerbé et le culte du chef (Führerprinzip). Hitler expose ses idées dans <em>Mein Kampf</em> 
+        (1925), ouvrage dans lequel il affirme la supériorité de la race «&nbsp;aryenne&nbsp;» et désigne les Juifs 
+        comme ennemis absolus.</p>
+        <p>Une fois au pouvoir, Hitler démantèle la démocratie en quelques mois. Les Lois de Nuremberg (1935) 
+        privent les Juifs de leur citoyenneté. La Nuit de Cristal (9-10 novembre 1938) marque une escalade 
+        dramatique : 1 400 synagogues brûlées, 30 000 Juifs arrêtés.</p>
+        <p>Pendant ce temps, la réarmement massif et la remilitarisation de la Rhénanie (1936) violent ouvertement 
+        le Traité de Versailles — sans réaction des démocraties occidentales.</p>
+      </div>
+      <div class="archive-img">
+        <img src="Bundesarchiv_Bild_102-16196,_Nürnberg,_Reichsparteitag,_SA-_und_SS-Appell.jpg" alt="Congrès de Nuremberg 1935">
+        <div class="archive-caption">▲ Congrès du Parti Nazi à Nuremberg, 1935 — Bundesarchiv</div>
+      </div>
+    </div>
+
+    <!-- APPEASEMENT -->
+    <div class="two-col reverse reveal">
+      <div>
+        <h2><span class="num">04 — München</span>La Politique d'Apaisement</h2>
+        <p>Face aux ambitions expansionnistes d'Hitler, les démocraties occidentales choisissent la politique 
+        d'apaisement (appeasement). Les Accords de Munich (29 septembre 1938) en sont la manifestation la plus 
+        tristement célèbre : Chamberlain et Daladier abandonnent les Sudètes tchèques à l'Allemagne nazie, 
+        espérant ainsi préserver la paix.</p>
+        <p>Chamberlain rentre à Londres en brandissant l'accord, promettant «&nbsp;la paix pour notre époque&nbsp;». 
+        Six mois plus tard, Hitler occupe l'intégralité de la Tchécoslovaquie. La capitulation des démocraties 
+        n'avait fait qu'encourager l'agresseur.</p>
+        <p>Le 1er septembre 1939, les divisions blindées allemandes franchissent la frontière polonaise. 
+        Deux jours plus tard, la France et le Royaume-Uni déclarent la guerre à l'Allemagne. 
+        La Seconde Guerre Mondiale a commencé.</p>
+      </div>
+      <div class="archive-img">
+        <img src="Munich_Agreement_Bundesarchiv_Bild_183-R69173.jpg" alt="Chamberlain et Hitler à Munich">
+        <div class="archive-caption">▲ Neville Chamberlain et Adolf Hitler lors des Accords de Munich, septembre 1938</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <section class="timeline-section">
+    <h2 class="timeline-title">Chronologie de la montée vers la guerre</h2>
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <div class="tl-year">1919</div>
+        <div class="tl-content">
+          <h3>Traité de Versailles</h3>
+          <p>L'Allemagne est humiliée et forcée de payer des réparations colossales. Le germe du ressentiment est planté.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-year">1923</div>
+        <div class="tl-content">
+          <h3>Putsch de Munich</h3>
+          <p>Tentative de coup d'état ratée d'Hitler. Emprisonné, il écrit <em>Mein Kampf</em> et y expose son idéologie.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-year">1929</div>
+        <div class="tl-content">
+          <h3>Crise Économique Mondiale</h3>
+          <p>Le Krach de Wall Street plonge l'Allemagne dans une misère profonde. Le chômage explose, nourrissant les extrêmes.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-year">1933</div>
+        <div class="tl-content">
+          <h3>Hitler au Pouvoir</h3>
+          <p>Nommé Chancelier le 30 janvier, il démantèle la démocratie en quelques mois et instaure le Troisième Reich.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-year">1935</div>
+        <div class="tl-content">
+          <h3>Lois de Nuremberg</h3>
+          <p>Les Juifs sont privés de leur citoyenneté. La persécution légale commence officiellement.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-year">1938</div>
+        <div class="tl-content">
+          <h3>Munich & Nuit de Cristal</h3>
+          <p>Les démocraties capitulent. La violence antisémite atteint un nouveau sommet. La guerre est inévitable.</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-year">1939</div>
+        <div class="tl-content">
+          <h3>Invasion de la Pologne</h3>
+          <p>1er septembre : les Panzers franchissent la frontière. Le 3 septembre, la France et le Royaume-Uni déclarent la guerre.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="page-nav">
+    <a href="index.html">← Retour à l'accueil</a>
+    <a href="batailles.html">Chapitre II : Les Batailles →</a>
+  </div>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.05 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
